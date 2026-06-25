@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>롯데면세점 메인 홈 화면설계서</title>
+  <style>
+    :root {
+      --ldf-red: #e60012;
+      --ldf-red-dark: #b8000e;
+      --ldf-wine: #7a1230;
+      --ldf-purple: #4b164c;
+      --ldf-charcoal: #1f2933;
+      --ldf-gray-50: #f7f7f8;
+      --ldf-gray-100: #ececf0;
+      --ldf-gray-300: #d7d7dc;
+      --ldf-gray-500: #6b7280;
+      --ldf-success: #2f8f5b;
+      --ldf-warning: #b7791f;
+      --ldf-danger: #c81e1e;
+      --white: #ffffff;
+      --line: #e4e4e8;
+      --shadow: 0 16px 40px rgba(31, 41, 51, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Pretendard", "Noto Sans KR", Arial, sans-serif;
+      background: var(--ldf-gray-100);
+      color: var(--ldf-charcoal);
+      letter-spacing: 0;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .root-shell {
+      display: grid;
+      grid-template-columns: minmax(760px, 1fr) 440px;
+      min-height: 100vh;
+      gap: 18px;
+      padding: 18px;
+    }
+
+    .screen-wrap,
+    .right-panel {
+      background: var(--white);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+
+    .screen-wrap {
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .right-panel {
+      position: sticky;
+      top: 18px;
+      height: calc(100vh - 36px);
+      overflow: auto;
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .utility-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 36px;
+      padding: 0 34px;
+      background: #2a2228;
+      color: #f6edf0;
+      font-size: 12px;
+    }
+
+    .utility-links {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      white-space: nowrap;
+    }
+
+    .commerce-header {
+      padding: 24px 34px 18px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, #ffffff 0%, #fbfbfc 100%);
+    }
+
+    .header-main {
+      display: grid;
+      grid-template-columns: 210px minmax(280px, 1fr) 190px;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .logo {
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: var(--ldf-red);
+      font-size: 23px;
+    }
+
+    .search-area {
+      position: relative;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 48px;
+      border: 2px solid var(--ldf-red);
+      border-radius: 999px;
+      padding: 0 18px;
+      background: var(--white);
+    }
+
+    .search-box input {
+      border: 0;
+      outline: 0;
+      flex: 1;
+      min-width: 0;
+      font-size: 15px;
+      color: var(--ldf-charcoal);
+    }
+
+    .search-icon {
+      color: var(--ldf-red);
+      font-weight: 900;
+    }
+
+    .popular-layer {
+      display: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 56px;
+      z-index: 30;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--white);
+      box-shadow: 0 18px 36px rgba(31, 41, 51, 0.15);
+    }
+
+    .popular-layer.is-open {
+      display: block;
+    }
+
+    .popular-title {
+      margin: 0 0 12px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--ldf-wine);
+    }
+
+    .popular-words {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .popular-words span {
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: var(--ldf-gray-50);
+      border: 1px solid var(--line);
+      font-size: 12px;
+    }
+
+    .header-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .icon-btn {
+      position: relative;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--ldf-charcoal);
+      font-weight: 900;
+    }
+
+    .cart-count {
+      position: absolute;
+      right: -3px;
+      top: -5px;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: var(--ldf-red);
+      color: var(--white);
+      font-size: 11px;
+      line-height: 18px;
+      text-align: center;
+    }
+
+    .gnb {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      padding-top: 18px;
+      overflow-x: auto;
+    }
+
+    .gnb a {
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 999px;
+      color: var(--ldf-charcoal);
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+
+    .gnb a:hover,
+    .gnb a.is-active {
+      background: var(--ldf-red);
+      color: var(--white);
+    }
+
+    .case-strip {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 18px 34px 0;
+      background: var(--white);
+    }
+
+    .case-chip {
+      border: 1px solid var(--ldf-gray-300);
+      background: var(--white);
+      color: var(--ldf-charcoal);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .case-chip.is-active {
+      border-color: var(--ldf-red);
+      background: #fff0f2;
+      color: var(--ldf-red-dark);
+    }
+
+    .main-content {
+      padding: 22px 34px 42px;
+      background: var(--ldf-gray-50);
+    }
+
+    .section-card {
+      position: relative;
+      margin-top: 22px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--white);
+      overflow: hidden;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 22px 24px 12px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0;
+      font-size: 22px;
+      font-weight: 900;
+    }
+
+    .section-sub {
+      margin: 6px 0 0;
+      color: var(--ldf-gray-500);
+      font-size: 13px;
+    }
+
+    .num-badge,
+    .num-badge-sm {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+      font-weight: 900;
+      color: var(--white);
+      background: var(--ldf-red);
+    }
+
+    .num-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-size: 14px;
+    }
+
+    .num-badge-sm {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-size: 11px;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    .muted {
+      color: var(--ldf-gray-500);
+    }
+
+    .btn {
+      border: 1px solid var(--ldf-red);
+      background: var(--ldf-red);
+      color: var(--white);
+      border-radius: 999px;
+      padding: 10px 15px;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .btn.secondary {
+      background: var(--white);
+      color: var(--ldf-red-dark);
+    }
+
+    .hero-section {
+      min-height: 368px;
+      padding: 32px;
+      background:
+        radial-gradient(circle at 86% 24%, rgba(230, 0, 18, 0.18), transparent 30%),
+        linear-gradient(130deg, #3a172e 0%, #6b1532 42%, #f5e4e6 100%);
+      color: var(--white);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(320px, 1fr) 330px;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-copy {
+      max-width: 560px;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .hero-copy h1 {
+      margin: 22px 0 10px;
+      font-size: clamp(42px, 5vw, 72px);
+      line-height: 0.95;
+      letter-spacing: 0;
+    }
+
+    .hero-copy p {
+      margin: 0 0 26px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 265px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.18);
+      overflow: hidden;
+    }
+
+    .product-stage {
+      position: absolute;
+      inset: 28px;
+      display: grid;
+      grid-template-columns: 1fr 0.9fr;
+      gap: 16px;
+      align-items: end;
+    }
+
+    .bottle {
+      height: 210px;
+      border-radius: 28px 28px 10px 10px;
+      background: linear-gradient(180deg, #fff 0%, #f2d4d9 58%, #9c1837 100%);
+      box-shadow: 0 24px 34px rgba(0, 0, 0, 0.22);
+    }
+
+    .sample-card {
+      align-self: center;
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--ldf-charcoal);
+    }
+
+    .sample-card strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--ldf-wine);
+    }
+
+    .hero-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .slide-dots {
+      display: flex;
+      gap: 7px;
+      align-items: center;
+    }
+
+    .slide-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    .slide-dots .is-on {
+      width: 28px;
+      border-radius: 999px;
+      background: var(--white);
+    }
+
+    .arrow-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .arrow-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--white);
+      font-weight: 900;
+    }
+
+    .display-period {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(78px, 1fr));
+      gap: 16px;
+      padding: 10px 24px 26px;
+    }
+
+    .quick-item {
+      display: grid;
+      gap: 9px;
+      justify-items: center;
+      text-align: center;
+      text-decoration: none;
+      color: var(--ldf-charcoal);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .quick-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, #fff3f4, #f1e7ef);
+      border: 1px solid #ead3dc;
+      color: var(--ldf-wine);
+      font-size: 22px;
+      font-weight: 900;
+    }
+
+    .deal-wrap {
+      padding: 0 24px 26px;
+    }
+
+    .deal-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 18px;
+      border-radius: 16px;
+      background: #fff4f1;
+      border: 1px solid #f0d3cc;
+      margin-bottom: 16px;
+    }
+
+    .countdown {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: var(--ldf-charcoal);
+      color: var(--white);
+      font-weight: 900;
+      min-width: 126px;
+      justify-content: center;
+    }
+
+    .product-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(140px, 1fr));
+      gap: 14px;
+    }
+
+    .product-card {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--white);
+      padding: 14px;
+      min-height: 250px;
+    }
+
+    .product-card.is-warning {
+      border-color: var(--ldf-warning);
+      background: #fff9ee;
+    }
+
+    .img-ph {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 118px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #fafafa, #eeeef2);
+      color: var(--ldf-gray-500);
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    .brand {
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--ldf-wine);
+    }
+
+    .product-name {
+      margin: 6px 0 10px;
+      min-height: 38px;
+      font-size: 13px;
+      line-height: 1.45;
+      font-weight: 800;
+    }
+
+    .price-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .origin {
+      color: var(--ldf-gray-500);
+      text-decoration: line-through;
+    }
+
+    .rate {
+      color: var(--ldf-red);
+      font-weight: 900;
+    }
+
+    .sale {
+      margin-top: 4px;
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .wish {
+      position: absolute;
+      right: 12px;
+      top: 12px;
+      width: 31px;
+      height: 31px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--ldf-red);
+      font-weight: 900;
+    }
+
+    .filter-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 0 24px 16px;
+    }
+
+    .filter-chip {
+      border: 1px solid var(--ldf-gray-300);
+      background: var(--white);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .filter-chip.is-active {
+      background: var(--ldf-charcoal);
+      color: var(--white);
+      border-color: var(--ldf-charcoal);
+    }
+
+    .ranking-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(140px, 1fr));
+      gap: 14px;
+      padding: 0 24px 26px;
+    }
+
+    .rank-no {
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: var(--ldf-red);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      z-index: 1;
+    }
+
+    .review {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--ldf-gray-500);
+    }
+
+    .recommend-wrap {
+      padding: 0 24px 26px;
+    }
+
+    .label-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .rec-label {
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: #fff0f2;
+      color: var(--ldf-red-dark);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .recommend-title {
+      margin: 0 0 12px;
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    .event-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      padding: 0 24px 26px;
+    }
+
+    .event-card {
+      min-height: 160px;
+      padding: 20px;
+      border-radius: 16px;
+      color: var(--white);
+      background: linear-gradient(135deg, var(--ldf-wine), var(--ldf-purple));
+    }
+
+    .event-card h3 {
+      margin: 0 0 8px;
+      font-size: 19px;
+    }
+
+    .event-card p {
+      min-height: 42px;
+      margin: 0 0 16px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 13px;
+    }
+
+    .event-period {
+      font-size: 12px;
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .content-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      padding: 0 24px 26px;
+    }
+
+    .brand-grid,
+    .magazine-grid,
+    .guide-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .brand-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .magazine-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .guide-grid {
+      grid-template-columns: repeat(3, 1fr);
+      grid-column: 1 / -1;
+    }
+
+    .mini-card {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 15px;
+      background: var(--ldf-gray-50);
+      min-height: 102px;
+    }
+
+    .mini-card strong {
+      display: block;
+      margin-bottom: 7px;
+      color: var(--ldf-wine);
+    }
+
+    .mini-card span {
+      color: var(--ldf-gray-500);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .footer-demo {
+      padding: 26px 24px;
+      background: #292329;
+      color: #f7f0f2;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr 1fr;
+      gap: 18px;
+    }
+
+    .footer-demo h3 {
+      margin: 0 0 10px;
+      font-size: 16px;
+    }
+
+    .footer-demo p,
+    .footer-demo a {
+      color: rgba(255, 255, 255, 0.74);
+      font-size: 12px;
+      text-decoration: none;
+      line-height: 1.7;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .toast {
+      position: fixed;
+      left: 28px;
+      bottom: 28px;
+      z-index: 80;
+      display: none;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: var(--ldf-charcoal);
+      color: var(--white);
+      box-shadow: var(--shadow);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .toast.is-open {
+      display: block;
+    }
+
+    .right-panel h2 {
+      margin: 0 0 14px;
+      color: var(--ldf-red-dark);
+      font-size: 24px;
+    }
+
+    .spec-section {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    .spec-section h3,
+    .spec-header-2 {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 12px;
+      font-size: 17px;
+      font-weight: 900;
+    }
+
+    .info-table,
+    .data-table,
+    .msg-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      background: var(--white);
+    }
+
+    .info-table th,
+    .info-table td,
+    .data-table th,
+    .data-table td,
+    .msg-tbl th,
+    .msg-tbl td {
+      border: 1px solid var(--line);
+      padding: 9px 10px;
+      vertical-align: top;
+      text-align: left;
+      line-height: 1.45;
+    }
+
+    .info-table th,
+    .data-table th,
+    .msg-tbl th {
+      background: var(--ldf-gray-50);
+      font-weight: 900;
+      color: var(--ldf-wine);
+    }
+
+    .spec-case-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .spec-field {
+      margin: 9px 0;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--ldf-gray-50);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .spec-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    body.case-login .recommend-title .guest-name {
+      display: none;
+    }
+
+    body.case-login .recommend-title::before {
+      content: "홍길동님을 위한 추천";
+      display: block;
+    }
+
+    body.case-search .popular-layer {
+      display: block;
+    }
+
+    body.case-ranking .filter-chip {
+      background: var(--white);
+      color: var(--ldf-charcoal);
+      border-color: var(--ldf-gray-300);
+    }
+
+    body.case-ranking .filter-chip[data-filter="beauty"] {
+      background: var(--ldf-charcoal);
+      color: var(--white);
+      border-color: var(--ldf-charcoal);
+    }
+
+    body.case-ending .countdown {
+      background: var(--ldf-warning);
+    }
+
+    body.case-ending .deal-card {
+      border-color: var(--ldf-warning);
+      background: #fff9ee;
+    }
+
+    @media (max-width: 1180px) {
+      .root-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .right-panel {
+        position: static;
+        height: auto;
+      }
+
+      .header-main,
+      .hero-grid,
+      .content-wrap,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .quick-grid,
+      .product-row,
+      .ranking-grid {
+        grid-template-columns: repeat(2, minmax(140px, 1fr));
+      }
+
+      .event-grid,
+      .guide-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="root-shell">
+    <main class="screen-wrap">
+      <div class="utility-bar">
+        <div>온라인 면세 쇼핑 데모</div>
+        <div class="utility-links">
+          <span>KRW</span>
+          <span>한국어</span>
+          <span>로그인</span>
+          <span>마이페이지</span>
+        </div>
+      </div>
+
+      <header class="commerce-header">
+        <div class="header-main">
+          <div class="logo">LOTTE DUTY FREE</div>
+          <div class="search-area">
+            <label class="search-box" for="mainSearch">
+              <span class="search-icon">⌕</span>
+              <input id="mainSearch" type="text" placeholder="브랜드, 상품, 이벤트를 검색해 보세요" />
+            </label>
+            <div class="popular-layer" id="popularLayer">
+              <p class="popular-title">인기검색어</p>
+              <div class="popular-words">
+                <span>향수</span>
+                <span>립스틱</span>
+                <span>위스키</span>
+                <span>선글라스</span>
+                <span>신규회원 혜택</span>
+              </div>
+            </div>
+          </div>
+          <div class="header-actions" aria-label="사용자 메뉴">
+            <button class="icon-btn" type="button" title="찜">♡</button>
+            <button class="icon-btn" type="button" title="장바구니">B<span class="cart-count">2</span></button>
+            <button class="icon-btn" type="button" title="마이페이지">M</button>
+          </div>
+        </div>
+        <nav class="gnb" aria-label="주요 메뉴">
+          <a class="is-active" href="#">BEST</a>
+          <a href="#">BRAND</a>
+          <a href="#">CATEGORY</a>
+          <a href="#">EVENT</a>
+          <a href="#">BENEFIT</a>
+          <a href="#">LUXURY</a>
+          <a href="#">BEAUTY</a>
+          <a href="#">FASHION</a>
+        </nav>
+      </header>
+
+      <div class="case-strip" aria-label="CASE 전환">
+        <button class="case-chip is-active" type="button" data-case-target="default">기본</button>
+        <button class="case-chip" type="button" data-case-target="login">로그인 사용자</button>
+        <button class="case-chip" type="button" data-case-target="search">검색 포커스</button>
+        <button class="case-chip" type="button" data-case-target="ranking">랭킹 뷰티 선택</button>
+        <button class="case-chip" type="button" data-case-target="ending">타임딜 종료 임박</button>
+      </div>
+
+      <div class="main-content">
+        <section class="section-card hero-section" aria-labelledby="sectionHero">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <span class="hero-kicker"><span class="num-badge">1</span><span class="num-badge-sm">a</span>대표 프로모션 이미지</span>
+              <h1 id="sectionHero"><span class="num-badge-sm">b</span>N°5 L’EAU</h1>
+              <p>지금 만나는 특별한 면세 쇼핑</p>
+              <div class="hero-actions">
+                <button class="btn" type="button" onclick="moveEvent()"><span class="num-badge-sm">c</span>기획전 보기</button>
+                <button class="btn secondary" type="button" onclick="moveProduct()">상품 보기</button>
+              </div>
+              <div class="hero-controls">
+                <div class="slide-dots" aria-label="슬라이드 상태">
+                  <span class="is-on"></span>
+                  <span></span>
+                  <span></span>
+                  <span class="num-badge-sm">d</span>
+                </div>
+                <div class="arrow-group">
+                  <button class="arrow-btn" type="button" title="이전">‹</button>
+                  <button class="arrow-btn" type="button" title="다음">›</button>
+                </div>
+              </div>
+              <div class="display-period"><span class="num-badge-sm">e</span>노출기간 2026-06-01 ~ 2026-06-30</div>
+            </div>
+            <div class="hero-visual" aria-label="상품 이미지 대체 표현">
+              <div class="product-stage">
+                <div class="bottle"></div>
+                <div class="sample-card">
+                  <strong>Sample Visual</strong>
+                  <span>실제 상품·모델 이미지는 복제하지 않고 placeholder로 표현합니다.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-card" aria-labelledby="sectionQuick">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title" id="sectionQuick"><span class="num-badge">2</span>퀵 카테고리 / 바로가기</h2>
+              <p class="section-sub">주요 탐색 진입점을 원형 아이콘 메뉴로 제공</p>
+            </div>
+          </div>
+          <div class="quick-grid">
+            <a class="quick-item" href="#"><span class="quick-icon"><span class="num-badge-sm">a</span>A</span><span>APP 전용</span></a>
+            <a class="quick-item" href="#"><span class="quick-icon"><span class="num-badge-sm">b</span>B</span><span>뷰티</span></a>
+            <a class="quick-item" href="#"><span class="quick-icon">P</span><span>향수</span></a>
+            <a class="quick-item" href="#"><span class="quick-icon">W</span><span>주류</span></a>
+            <a class="quick-item" href="#"><span class="quick-icon">F</span><span>패션</span></a>
+            <a class="quick-item" href="#"><span class="quick-icon">G</span><span>선물추천</span></a>
+            <a class="quick-item" href="#"><span class="quick-icon"><span class="num-badge-sm">c</span>BR</span><span>브랜드</span></a>
+            <a class="quick-item" href="#"><span class="quick-icon">E</span><span>이벤트</span></a>
+          </div>
+        </section>
+
+        <section class="section-card" aria-labelledby="sectionDeal">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title" id="sectionDeal"><span class="num-badge">3</span>오늘의 특가</h2>
+              <p class="section-sub">한정 시간 프로모션 상품과 종료 시간을 함께 표시</p>
+            </div>
+          </div>
+          <div class="deal-wrap">
+            <div class="deal-banner">
+              <strong>TIME DEAL</strong>
+              <span class="countdown"><span class="num-badge-sm">a</span>03:45:42</span>
+            </div>
+            <div class="product-row">
+              <article class="product-card deal-card">
+                <button class="wish" type="button" onclick="addWish()">♡</button>
+                <div class="img-ph"><span class="num-badge-sm">b</span>상품 이미지</div>
+                <div class="brand"><span class="num-badge-sm">c</span>LOTTIE BEAUTY</div>
+                <div class="product-name"><span class="num-badge-sm">d</span>레드 에센스 세트</div>
+                <div class="price-line"><span class="origin"><span class="num-badge-sm">e</span>$120</span><span class="rate"><span class="num-badge-sm">f</span>35%</span></div>
+                <div class="sale"><span class="num-badge-sm">g</span>$78</div>
+                <div class="muted"><span class="num-badge-sm">h</span>찜 버튼</div>
+              </article>
+              <article class="product-card deal-card">
+                <button class="wish" type="button" onclick="addWish()">♡</button>
+                <div class="img-ph">상품 이미지</div>
+                <div class="brand">SIGNATURE</div>
+                <div class="product-name">프리미엄 향수 듀오</div>
+                <div class="price-line"><span class="origin">$98</span><span class="rate">28%</span></div>
+                <div class="sale">$70.5</div>
+              </article>
+              <article class="product-card deal-card">
+                <button class="wish" type="button" onclick="addWish()">♡</button>
+                <div class="img-ph">상품 이미지</div>
+                <div class="brand">TRAVEL SELECT</div>
+                <div class="product-name">캐리온 파우치 세트</div>
+                <div class="price-line"><span class="origin">$64</span><span class="rate">20%</span></div>
+                <div class="sale">$51.2</div>
+              </article>
+              <article class="product-card deal-card">
+                <button class="wish" type="button" onclick="addWish()">♡</button>
+                <div class="img-ph">상품 이미지</div>
+                <div class="brand">WINE CELLAR</div>
+                <div class="product-name">싱글몰트 기프트 패키지</div>
+                <div class="price-line"><span class="origin">$210</span><span class="rate">18%</span></div>
+                <div class="sale">$172.2</div>
+              </article>
+              <article class="product-card deal-card">
+                <button class="wish" type="button" onclick="addWish()">♡</button>
+                <div class="img-ph">상품 이미지</div>
+                <div class="brand">DAILY LUXE</div>
+                <div class="product-name">실크 스카프 에디션</div>
+                <div class="price-line"><span class="origin">$150</span><span class="rate">25%</span></div>
+                <div class="sale">$112.5</div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-card" aria-labelledby="sectionRanking">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title" id="sectionRanking"><span class="num-badge">4</span>BEST RANKING</h2>
+              <p class="section-sub">카테고리별 집계 기준에 따른 순위형 상품 노출</p>
+            </div>
+          </div>
+          <div class="filter-row">
+            <button class="filter-chip is-active" data-filter="all" type="button"><span class="num-badge-sm">a</span>전체</button>
+            <button class="filter-chip" data-filter="beauty" type="button">뷰티</button>
+            <button class="filter-chip" type="button">향수</button>
+            <button class="filter-chip" type="button">패션</button>
+            <button class="filter-chip" type="button">주류</button>
+            <button class="filter-chip" type="button">리빙</button>
+          </div>
+          <div class="ranking-grid">
+            <article class="product-card">
+              <span class="rank-no"><span class="num-badge-sm">b</span>1</span>
+              <button class="wish" type="button" onclick="addWish()">♡</button>
+              <div class="img-ph">상품 이미지</div>
+              <div class="brand"><span class="num-badge-sm">c</span>BEAUTY PRIME</div>
+              <div class="product-name"><span class="num-badge-sm">d</span>톤업 크림 베스트</div>
+              <div class="price-line"><span><span class="num-badge-sm">e</span>$42</span><span class="rate"><span class="num-badge-sm">f</span>15%</span></div>
+              <div class="review"><span class="num-badge-sm">g</span>★ 4.8 · 리뷰 328</div>
+              <div class="muted"><span class="num-badge-sm">h</span>찜 버튼</div>
+            </article>
+            <article class="product-card"><span class="rank-no">2</span><button class="wish" type="button" onclick="addWish()">♡</button><div class="img-ph">상품 이미지</div><div class="brand">SCENT LAB</div><div class="product-name">우디 퍼퓸 50ml</div><div class="price-line"><span>$88</span><span class="rate">22%</span></div><div class="review">★ 4.7 · 리뷰 211</div></article>
+            <article class="product-card"><span class="rank-no">3</span><button class="wish" type="button" onclick="addWish()">♡</button><div class="img-ph">상품 이미지</div><div class="brand">FASHION NOTE</div><div class="product-name">미니 크로스백</div><div class="price-line"><span>$134</span><span class="rate">18%</span></div><div class="review">★ 4.6 · 리뷰 92</div></article>
+            <article class="product-card"><span class="rank-no">4</span><button class="wish" type="button" onclick="addWish()">♡</button><div class="img-ph">상품 이미지</div><div class="brand">WINE CELLAR</div><div class="product-name">리저브 패키지</div><div class="price-line"><span>$165</span><span class="rate">12%</span></div><div class="review">★ 4.9 · 리뷰 74</div></article>
+            <article class="product-card"><span class="rank-no">5</span><button class="wish" type="button" onclick="addWish()">♡</button><div class="img-ph">상품 이미지</div><div class="brand">LIVING CLUB</div><div class="product-name">홈 프래그런스</div><div class="price-line"><span>$54</span><span class="rate">20%</span></div><div class="review">★ 4.5 · 리뷰 144</div></article>
+            <article class="product-card"><span class="rank-no">6</span><button class="wish" type="button" onclick="addWish()">♡</button><div class="img-ph">상품 이미지</div><div class="brand">LUXE SKIN</div><div class="product-name">앰플 듀오</div><div class="price-line"><span>$76</span><span class="rate">19%</span></div><div class="review">★ 4.7 · 리뷰 188</div></article>
+            <article class="product-card"><span class="rank-no">7</span><button class="wish" type="button" onclick="addWish()">♡</button><div class="img-ph">상품 이미지</div><div class="brand">TRAVEL SELECT</div><div class="product-name">멀티 어댑터</div><div class="price-line"><span>$29</span><span class="rate">10%</span></div><div class="review">★ 4.3 · 리뷰 67</div></article>
+            <article class="product-card"><span class="rank-no">8</span><button class="wish" type="button" onclick="addWish()">♡</button><div class="img-ph">상품 이미지</div><div class="brand">SIGNATURE</div><div class="product-name">립 컬러 세트</div><div class="price-line"><span>$49</span><span class="rate">25%</span></div><div class="review">★ 4.8 · 리뷰 402</div></article>
+            <article class="product-card"><span class="rank-no">9</span><button class="wish" type="button" onclick="addWish()">♡</button><div class="img-ph">상품 이미지</div><div class="brand">DAILY LUXE</div><div class="product-name">캐시미어 머플러</div><div class="price-line"><span>$115</span><span class="rate">17%</span></div><div class="review">★ 4.4 · 리뷰 83</div></article>
+            <article class="product-card"><span class="rank-no">10</span><button class="wish" type="button" onclick="addWish()">♡</button><div class="img-ph">상품 이미지</div><div class="brand">BEAUTY PRIME</div><div class="product-name">클렌징 밤</div><div class="price-line"><span>$33</span><span class="rate">13%</span></div><div class="review">★ 4.6 · 리뷰 156</div></article>
+          </div>
+        </section>
+
+        <section class="section-card" aria-labelledby="sectionRecommend">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title" id="sectionRecommend"><span class="num-badge">5</span>고객님을 위한 추천</h2>
+              <p class="section-sub">비로그인은 인기 기반, 로그인은 개인화 기준으로 추천</p>
+            </div>
+          </div>
+          <div class="recommend-wrap">
+            <p class="recommend-title"><span class="guest-name">고객님을 위한 추천</span></p>
+            <div class="label-row">
+              <span class="rec-label"><span class="num-badge-sm">a</span>최근 본 상품 기반</span>
+              <span class="rec-label">인기 구매 기반</span>
+              <span class="rec-label">시즌 추천</span>
+            </div>
+            <div class="product-row">
+              <article class="product-card"><div class="img-ph"><span class="num-badge-sm">b</span>상품 이미지</div><div class="brand">LUXE SKIN</div><div class="product-name">트래블 스킨케어 키트</div><div class="muted"><span class="num-badge-sm">c</span>개인화 추천 문구</div><button class="btn secondary" type="button" onclick="moveProduct()"><span class="num-badge-sm">d</span>상품 보기</button></article>
+              <article class="product-card"><div class="img-ph">상품 이미지</div><div class="brand">SCENT LAB</div><div class="product-name">시즌 퍼퓸 큐레이션</div><button class="btn secondary" type="button" onclick="moveProduct()">상품 보기</button></article>
+              <article class="product-card"><div class="img-ph">상품 이미지</div><div class="brand">FASHION NOTE</div><div class="product-name">여행용 지갑</div><button class="btn secondary" type="button" onclick="moveProduct()">상품 보기</button></article>
+              <article class="product-card"><div class="img-ph">상품 이미지</div><div class="brand">WINE CELLAR</div><div class="product-name">프리미엄 셀렉션</div><button class="btn secondary" type="button" onclick="moveProduct()">상품 보기</button></article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-card" aria-labelledby="sectionEvent">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title" id="sectionEvent"><span class="num-badge">6</span>이벤트 / 프로모션</h2>
+              <p class="section-sub">혜택, 할인, 쇼핑 가이드로 연결되는 운영 배너</p>
+            </div>
+          </div>
+          <div class="event-grid">
+            <article class="event-card">
+              <h3><span class="num-badge-sm">a</span>신규회원 혜택</h3>
+              <p><span class="num-badge-sm">b</span>가입 즉시 사용 가능한 웰컴 쿠폰과 첫 구매 혜택을 제공합니다.</p>
+              <div class="event-period"><span class="num-badge-sm">c</span>2026-06-01 ~ 2026-06-30</div>
+              <button class="btn secondary" type="button" onclick="moveEvent()"><span class="num-badge-sm">d</span>자세히 보기</button>
+            </article>
+            <article class="event-card">
+              <h3>카드사 할인</h3>
+              <p>제휴 카드 결제 시 즉시 할인과 청구 할인을 함께 안내합니다.</p>
+              <div class="event-period">2026-06-10 ~ 2026-07-10</div>
+              <button class="btn secondary" type="button" onclick="moveEvent()">자세히 보기</button>
+            </article>
+            <article class="event-card">
+              <h3>출국 전 쇼핑 가이드</h3>
+              <p>주문 가능 시간, 인도장, 여권 정보 확인 절차를 안내합니다.</p>
+              <div class="event-period">상시 운영</div>
+              <button class="btn secondary" type="button" onclick="moveEvent()">가이드 보기</button>
+            </article>
+          </div>
+        </section>
+
+        <section class="section-card" aria-labelledby="sectionContent">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title" id="sectionContent"><span class="num-badge">7</span>브랜드 / 콘텐츠</h2>
+              <p class="section-sub">브랜드 탐색과 매거진형 콘텐츠, 쇼핑 가이드 제공</p>
+            </div>
+          </div>
+          <div class="content-wrap">
+            <div class="brand-grid">
+              <div class="mini-card"><strong><span class="num-badge-sm">a</span>BEAUTY PRIME</strong><span>이번 주 인기 브랜드</span></div>
+              <div class="mini-card"><strong>SCENT LAB</strong><span>향수 신상품 입고</span></div>
+              <div class="mini-card"><strong>FASHION NOTE</strong><span>여행 패션 추천</span></div>
+              <div class="mini-card"><strong>WINE CELLAR</strong><span>주류 기획전</span></div>
+            </div>
+            <div class="magazine-grid">
+              <div class="mini-card"><strong><span class="num-badge-sm">b</span>면세 쇼핑 트렌드</strong><span>시즌별 인기 아이템 큐레이션</span></div>
+              <div class="mini-card"><strong>향수 레이어링</strong><span>여행지별 향 추천</span></div>
+              <div class="mini-card"><strong>선물 가이드</strong><span>예산별 선물 리스트</span></div>
+              <div class="mini-card"><strong>럭셔리 셀렉션</strong><span>프리미엄 브랜드 소식</span></div>
+            </div>
+            <div class="guide-grid">
+              <div class="mini-card"><strong><span class="num-badge-sm">c</span>인도장 이용 안내</strong><span>출국 당일 상품 수령 절차</span></div>
+              <div class="mini-card"><strong>주문 가능 시간</strong><span>출국일 기준 주문 마감 안내</span></div>
+              <div class="mini-card"><strong>여권 정보 확인</strong><span>주문 전 필수 확인 사항</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-card" aria-labelledby="sectionFooter">
+          <div class="footer-demo">
+            <h2 class="section-title" id="sectionFooter"><span class="num-badge">8</span>서비스 안내 / 푸터</h2>
+            <div class="footer-grid">
+              <div>
+                <h3><span class="num-badge-sm">a</span>고객센터</h3>
+                <p>1688-3000<br />운영시간 09:00 ~ 18:00</p>
+              </div>
+              <div>
+                <h3><span class="num-badge-sm">b</span>정책 링크</h3>
+                <div class="footer-links">
+                  <a href="#">공지사항</a>
+                  <a href="#">이용약관</a>
+                  <a href="#">개인정보처리방침</a>
+                  <a href="#">회사정보</a>
+                </div>
+              </div>
+              <div>
+                <h3><span class="num-badge-sm">c</span>외부 채널</h3>
+                <p>SNS 링크 · 패밀리사이트 · 앱 다운로드</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <aside class="right-panel">
+      <h2>lotte-main-home</h2>
+      <table class="info-table">
+        <tr>
+          <th>화면명</th>
+          <td>롯데면세점 메인 홈</td>
+        </tr>
+        <tr>
+          <th>화면목적</th>
+          <td>사용자가 프로모션, 카테고리, 상품 랭킹, 추천 상품, 이벤트, 브랜드 콘텐츠를 탐색하고 상품 상세 또는 기획전으로 진입할 수 있도록 한다.</td>
+        </tr>
+        <tr>
+          <th>요구사항 ID</th>
+          <td>LDF-MAIN-DEMO-001</td>
+        </tr>
+      </table>
+
+      <section class="spec-section">
+        <h3>CASE 전환</h3>
+        <div class="spec-case-list">
+          <button class="case-chip is-active" type="button" data-case-target="default">기본</button>
+          <button class="case-chip" type="button" data-case-target="login">로그인 사용자</button>
+          <button class="case-chip" type="button" data-case-target="search">검색 포커스</button>
+          <button class="case-chip" type="button" data-case-target="ranking">랭킹 뷰티 선택</button>
+          <button class="case-chip" type="button" data-case-target="ending">타임딜 종료 임박</button>
+        </div>
+      </section>
+
+      <section class="spec-section">
+        <h3>프로세스 흐름</h3>
+        <ol class="spec-list">
+          <li>메인 진입</li>
+          <li>프로모션/카테고리 탐색</li>
+          <li>상품 목록/랭킹 확인</li>
+          <li>상품 상세 또는 기획전 이동</li>
+          <li>장바구니/찜/구매 흐름 진입</li>
+        </ol>
+      </section>
+
+      <section class="spec-section">
+        <h3>정책 요약</h3>
+        <ul class="spec-list">
+          <li>메인 배너는 운영자가 설정한 노출 기간과 우선순위에 따라 노출한다.</li>
+          <li>타임딜은 종료 시간이 지난 경우 자동으로 종료 상태로 전환한다.</li>
+          <li>랭킹 상품은 카테고리별 집계 기준에 따라 노출한다.</li>
+          <li>로그인 사용자는 개인화 추천 영역을 노출한다.</li>
+          <li>비로그인 사용자는 인기 상품 기반 추천을 노출한다.</li>
+          <li>검색창 포커스 시 최근검색어 또는 인기검색어 레이어를 노출한다.</li>
+          <li>상품 가격은 면세가, 할인율, 최종가를 구분해서 표시한다.</li>
+          <li>품절 또는 판매중지 상품은 메인 노출에서 제외하거나 비활성 상태로 표시한다.</li>
+        </ul>
+      </section>
+
+      <section class="spec-section">
+        <h3>데이터 매핑</h3>
+        <table class="data-table">
+          <tr><th>화면항목</th><th>데이터키</th><th>설명</th></tr>
+          <tr><td>프로모션명</td><td>promotionTitle</td><td>메인 배너 프로모션명</td></tr>
+          <tr><td>배너 이미지</td><td>bannerImageUrl</td><td>메인 배너 이미지 URL</td></tr>
+          <tr><td>CTA 링크</td><td>ctaUrl</td><td>기획전 또는 상품 상세 이동 링크</td></tr>
+          <tr><td>카테고리명</td><td>categoryName</td><td>퀵 메뉴 카테고리명</td></tr>
+          <tr><td>상품ID</td><td>productId</td><td>상품 고유 식별자</td></tr>
+          <tr><td>브랜드명</td><td>brandName</td><td>상품 브랜드명</td></tr>
+          <tr><td>상품명</td><td>productName</td><td>상품명</td></tr>
+          <tr><td>정상가</td><td>originalPrice</td><td>할인 전 가격</td></tr>
+          <tr><td>할인율</td><td>discountRate</td><td>할인율</td></tr>
+          <tr><td>판매가</td><td>salePrice</td><td>최종 판매가</td></tr>
+          <tr><td>랭킹순위</td><td>rankNo</td><td>상품 랭킹 순위</td></tr>
+          <tr><td>리뷰평점</td><td>reviewRating</td><td>리뷰 평점</td></tr>
+          <tr><td>이벤트명</td><td>eventTitle</td><td>이벤트/프로모션명</td></tr>
+          <tr><td>노출기간</td><td>displayPeriod</td><td>배너 또는 이벤트 노출 기간</td></tr>
+        </table>
+      </section>
+
+      <section class="spec-section">
+        <h3>영역별 사양</h3>
+
+        <div class="spec-header-2"><span class="num-badge">1</span>메인 히어로 배너</div>
+        <div class="spec-field"><span class="num-badge-sm">a</span>대표 프로모션 이미지: 운영 등록 이미지 영역이며 데모에서는 placeholder 시각 요소로 대체한다.</div>
+        <div class="spec-field"><span class="num-badge-sm">b</span>프로모션명: 메인 카피와 함께 사용자가 프로모션을 인지하는 대표 텍스트다.</div>
+        <div class="spec-field"><span class="num-badge-sm">c</span>CTA: 기획전 보기와 상품 보기 액션을 제공한다.</div>
+        <div class="spec-field"><span class="num-badge-sm">d</span>슬라이드 상태: 현재 노출 순번과 이동 제어를 표시한다.</div>
+        <div class="spec-field"><span class="num-badge-sm">e</span>노출 기간: 배너 운영 시작일과 종료일을 표시한다.</div>
+
+        <div class="spec-header-2"><span class="num-badge">2</span>퀵 카테고리 / 바로가기</div>
+        <div class="spec-field"><span class="num-badge-sm">a</span>퀵 메뉴 항목: APP 전용, 뷰티, 향수, 주류, 패션, 선물추천, 브랜드, 이벤트를 제공한다.</div>
+        <div class="spec-field"><span class="num-badge-sm">b</span>아이콘 표현: 상품 이미지를 복제하지 않고 카테고리를 상징하는 단순 문자형 아이콘으로 표현한다.</div>
+        <div class="spec-field"><span class="num-badge-sm">c</span>이동 링크: 각 항목은 카테고리, 브랜드, 이벤트 목록으로 이동하는 진입점이다.</div>
+
+        <div class="spec-header-2"><span class="num-badge">3</span>타임딜 / 카운트다운</div>
+        <div class="spec-field"><span class="num-badge-sm">a</span>카운트다운: 타임딜 종료까지 남은 시간을 표시한다.</div>
+        <div class="spec-field"><span class="num-badge-sm">b</span>상품 이미지: 실제 상품 이미지는 placeholder로 대체한다.</div>
+        <div class="spec-field"><span class="num-badge-sm">c</span>브랜드명: 타임딜 상품의 브랜드를 표시한다.</div>
+        <div class="spec-field"><span class="num-badge-sm">d</span>상품명: 상품 상세로 이동 가능한 대표 상품명이다.</div>
+        <div class="spec-field"><span class="num-badge-sm">e</span>정상가: 할인 전 기준 가격을 취소선으로 표시한다.</div>
+        <div class="spec-field"><span class="num-badge-sm">f</span>할인율: 프로모션 할인 비율을 강조한다.</div>
+        <div class="spec-field"><span class="num-badge-sm">g</span>판매가: 최종 판매가를 가장 강하게 표시한다.</div>
+        <div class="spec-field"><span class="num-badge-sm">h</span>찜 버튼: 로그인 필요 시 메시지를 표시하고 로그인 후 찜 목록에 추가한다.</div>
+
+        <div class="spec-header-2"><span class="num-badge">4</span>랭킹 상품</div>
+        <div class="spec-field"><span class="num-badge-sm">a</span>카테고리 필터: 전체, 뷰티, 향수, 패션, 주류, 리빙 기준으로 랭킹을 전환한다.</div>
+        <div class="spec-field"><span class="num-badge-sm">b</span>랭킹순위: 1~10위 순위를 상품 카드 상단에 강조한다.</div>
+        <div class="spec-field"><span class="num-badge-sm">c</span>브랜드명: 상품 브랜드명을 표시한다.</div>
+        <div class="spec-field"><span class="num-badge-sm">d</span>상품명: 랭킹 상품의 대표명을 표시한다.</div>
+        <div class="spec-field"><span class="num-badge-sm">e</span>가격: 상품의 현재 기준 가격을 표시한다.</div>
+        <div class="spec-field"><span class="num-badge-sm">f</span>할인율: 랭킹 상품의 할인율을 표시한다.</div>
+        <div class="spec-field"><span class="num-badge-sm">g</span>리뷰/평점: 리뷰 수와 평균 평점을 함께 표시한다.</div>
+        <div class="spec-field"><span class="num-badge-sm">h</span>찜 버튼: 상품 관심 등록 액션을 제공한다.</div>
+
+        <div class="spec-header-2"><span class="num-badge">5</span>추천 상품</div>
+        <div class="spec-field"><span class="num-badge-sm">a</span>추천 기준 라벨: 최근 본 상품 기반, 인기 구매 기반, 시즌 추천 기준을 표시한다.</div>
+        <div class="spec-field"><span class="num-badge-sm">b</span>상품 카드: 추천 상품의 이미지, 브랜드, 상품명을 카드형으로 표시한다.</div>
+        <div class="spec-field"><span class="num-badge-sm">c</span>개인화 문구: 로그인 CASE에서는 사용자명을 포함한 추천 문구로 전환한다.</div>
+        <div class="spec-field"><span class="num-badge-sm">d</span>상품 상세 CTA: 추천 상품 상세로 이동하는 버튼이다.</div>
+
+        <div class="spec-header-2"><span class="num-badge">6</span>이벤트 / 프로모션</div>
+        <div class="spec-field"><span class="num-badge-sm">a</span>이벤트 제목: 운영자가 등록한 이벤트명을 표시한다.</div>
+        <div class="spec-field"><span class="num-badge-sm">b</span>설명: 혜택 또는 쇼핑 가이드 내용을 요약한다.</div>
+        <div class="spec-field"><span class="num-badge-sm">c</span>기간: 이벤트 또는 프로모션의 노출 기간을 표시한다.</div>
+        <div class="spec-field"><span class="num-badge-sm">d</span>CTA: 이벤트 상세 또는 가이드로 이동한다.</div>
+
+        <div class="spec-header-2"><span class="num-badge">7</span>브랜드 / 콘텐츠</div>
+        <div class="spec-field"><span class="num-badge-sm">a</span>인기 브랜드 카드: 대표 브랜드명과 운영 메시지를 노출한다.</div>
+        <div class="spec-field"><span class="num-badge-sm">b</span>매거진형 콘텐츠 카드: 쇼핑 트렌드와 기획 콘텐츠를 제공한다.</div>
+        <div class="spec-field"><span class="num-badge-sm">c</span>쇼핑 가이드 카드: 인도장, 주문 가능 시간, 여권 정보 확인 등 서비스 가이드를 제공한다.</div>
+
+        <div class="spec-header-2"><span class="num-badge">8</span>서비스 안내 / 푸터</div>
+        <div class="spec-field"><span class="num-badge-sm">a</span>고객센터: 대표 연락처와 운영 시간을 안내한다.</div>
+        <div class="spec-field"><span class="num-badge-sm">b</span>정책 링크: 공지사항, 이용약관, 개인정보처리방침, 회사정보로 이동한다.</div>
+        <div class="spec-field"><span class="num-badge-sm">c</span>외부 채널: SNS, 패밀리사이트, 앱 다운로드 링크를 제공한다.</div>
+      </section>
+
+      <section class="spec-section">
+        <h3>메시지 · 알림 정의</h3>
+        <table class="msg-tbl">
+          <tr><th>메시지</th><th>유형</th><th>사용 위치</th></tr>
+          <tr><td>검색어를 입력해 주세요.</td><td>alert</td><td>검색 실행</td></tr>
+          <tr><td>조회 결과가 없습니다.</td><td>empty</td><td>검색 결과</td></tr>
+          <tr><td>로그인 후 이용할 수 있습니다.</td><td>alert</td><td>찜/장바구니</td></tr>
+          <tr><td>찜 목록에 추가되었습니다.</td><td>toast</td><td>찜 버튼</td></tr>
+          <tr><td>장바구니에 담았습니다.</td><td>toast</td><td>장바구니 버튼</td></tr>
+          <tr><td>판매 종료된 상품입니다.</td><td>alert</td><td>판매 종료 상품</td></tr>
+          <tr><td>타임딜이 종료되었습니다.</td><td>alert</td><td>타임딜 종료</td></tr>
+          <tr><td>현재 적용 가능한 혜택이 없습니다.</td><td>empty</td><td>혜택 영역</td></tr>
+          <tr><td>이벤트 상세로 이동하시겠습니까?</td><td>confirm</td><td>이벤트 CTA</td></tr>
+          <tr><td>상품 상세로 이동하시겠습니까?</td><td>confirm</td><td>상품 CTA</td></tr>
+        </table>
+      </section>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const body = document.body;
+    const caseButtons = Array.from(document.querySelectorAll("[data-case-target]"));
+    const toast = document.getElementById("toast");
+    const mainSearch = document.getElementById("mainSearch");
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("is-open");
+      window.clearTimeout(showToast.timer);
+      showToast.timer = window.setTimeout(() => {
+        toast.classList.remove("is-open");
+      }, 1800);
+    }
+
+    function setCase(caseName) {
+      body.classList.remove("case-login", "case-search", "case-ranking", "case-ending");
+      if (caseName !== "default") {
+        body.classList.add(`case-${caseName}`);
+      }
+      caseButtons.forEach((button) => {
+        button.classList.toggle("is-active", button.dataset.caseTarget === caseName);
+      });
+      if (caseName === "login") showToast("로그인 사용자 추천 상태로 전환되었습니다.");
+      if (caseName === "search") showToast("검색창 아래 인기검색어 레이어를 표시합니다.");
+      if (caseName === "ranking") showToast("랭킹 필터가 뷰티 기준으로 전환되었습니다.");
+      if (caseName === "ending") showToast("타임딜 종료 임박 상태를 표시합니다.");
+      if (caseName === "default") showToast("기본 메인 화면 상태입니다.");
+    }
+
+    caseButtons.forEach((button) => {
+      button.addEventListener("click", () => setCase(button.dataset.caseTarget));
+    });
+
+    mainSearch.addEventListener("focus", () => setCase("search"));
+
+    function addWish() {
+      showToast("찜 목록에 추가되었습니다.");
+    }
+
+    function moveEvent() {
+      showToast("이벤트 상세로 이동하시겠습니까?");
+    }
+
+    function moveProduct() {
+      showToast("상품 상세로 이동하시겠습니까?");
+    }
+  </script>
+</body>
+</html>
