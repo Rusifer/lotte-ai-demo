@@ -628,6 +628,7 @@
       gap: 8px;
       flex-wrap: wrap;
       padding: 0 24px 16px;
+      align-items: center;
     }
 
     .filter-chip {
@@ -637,6 +638,9 @@
       border-radius: 999px;
       font-size: 12px;
       font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
 
     .filter-chip.is-active {
@@ -652,20 +656,54 @@
       padding: 0 24px 26px;
     }
 
-    .rank-no {
+    .rank-badge {
       position: absolute;
       left: 12px;
       top: 12px;
-      width: 34px;
+      min-width: 34px;
       height: 34px;
-      border-radius: 12px;
-      background: var(--ldf-red);
+      padding: 0 9px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--ldf-red), var(--ldf-red-dark));
       color: var(--white);
       display: flex;
       align-items: center;
       justify-content: center;
+      font-size: 16px;
       font-weight: 900;
       z-index: 1;
+      box-shadow: 0 8px 16px rgba(184, 0, 14, 0.22);
+    }
+
+    .ranking-card.is-spec-sample {
+      padding-bottom: 42px;
+    }
+
+    .spec-marker-row {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 11px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .spec-marker-soft {
+      width: 17px;
+      height: 17px;
+      margin-right: 0;
+      border: 1px solid #dfbcc8;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--ldf-wine);
+      font-size: 9px;
+      box-shadow: none;
+    }
+
+    .filter-marker {
+      flex: 0 0 auto;
     }
 
     .review {
@@ -1150,7 +1188,7 @@
             </div>
           </div>
           <div class="filter-row">
-            <button class="filter-chip is-active" data-filter="all" type="button"><span class="num-badge-sm">a</span>전체</button>
+            <button class="filter-chip is-active" data-filter="all" type="button"><span class="num-badge-sm spec-marker-soft filter-marker">a</span>전체</button>
             <button class="filter-chip" data-filter="beauty" type="button">뷰티</button>
             <button class="filter-chip" type="button">향수</button>
             <button class="filter-chip" type="button">패션</button>
@@ -1158,25 +1196,33 @@
             <button class="filter-chip" type="button">리빙</button>
           </div>
           <div class="ranking-grid">
-            <article class="product-card">
-              <span class="rank-no"><span class="num-badge-sm">b</span>1</span>
+            <article class="product-card ranking-card is-spec-sample">
+              <span class="rank-badge">1</span>
               <button class="wish" type="button" onclick="addWish()">♡</button>
               <div class="img-ph">상품 이미지</div>
-              <div class="brand"><span class="num-badge-sm">c</span>BEAUTY PRIME</div>
-              <div class="product-name"><span class="num-badge-sm">d</span>톤업 크림 베스트</div>
-              <div class="price-line"><span><span class="num-badge-sm">e</span>$42</span><span class="rate"><span class="num-badge-sm">f</span>15%</span></div>
-              <div class="review"><span class="num-badge-sm">g</span>★ 4.8 · 리뷰 328</div>
-              <div class="muted"><span class="num-badge-sm">h</span>찜 버튼</div>
+              <div class="brand">BEAUTY PRIME</div>
+              <div class="product-name">톤업 크림 베스트</div>
+              <div class="price-line"><span>$42</span><span class="rate">15%</span></div>
+              <div class="review">★ 4.8 · 리뷰 328</div>
+              <div class="spec-marker-row" aria-label="BEST RANKING 상품 카드 공통 사양 마커">
+                <span class="num-badge-sm spec-marker-soft">b</span>
+                <span class="num-badge-sm spec-marker-soft">c</span>
+                <span class="num-badge-sm spec-marker-soft">d</span>
+                <span class="num-badge-sm spec-marker-soft">e</span>
+                <span class="num-badge-sm spec-marker-soft">f</span>
+                <span class="num-badge-sm spec-marker-soft">g</span>
+                <span class="num-badge-sm spec-marker-soft">h</span>
+              </div>
             </article>
-            <article class="product-card"><span class="rank-no">2</span><button class="wish" type="button" onclick="addWish()">♡</button><div class="img-ph">상품 이미지</div><div class="brand">SCENT LAB</div><div class="product-name">우디 퍼퓸 50ml</div><div class="price-line"><span>$88</span><span class="rate">22%</span></div><div class="review">★ 4.7 · 리뷰 211</div></article>
-            <article class="product-card"><span class="rank-no">3</span><button class="wish" type="button" onclick="addWish()">♡</button><div class="img-ph">상품 이미지</div><div class="brand">FASHION NOTE</div><div class="product-name">미니 크로스백</div><div class="price-line"><span>$134</span><span class="rate">18%</span></div><div class="review">★ 4.6 · 리뷰 92</div></article>
-            <article class="product-card"><span class="rank-no">4</span><button class="wish" type="button" onclick="addWish()">♡</button><div class="img-ph">상품 이미지</div><div class="brand">WINE CELLAR</div><div class="product-name">리저브 패키지</div><div class="price-line"><span>$165</span><span class="rate">12%</span></div><div class="review">★ 4.9 · 리뷰 74</div></article>
-            <article class="product-card"><span class="rank-no">5</span><button class="wish" type="button" onclick="addWish()">♡</button><div class="img-ph">상품 이미지</div><div class="brand">LIVING CLUB</div><div class="product-name">홈 프래그런스</div><div class="price-line"><span>$54</span><span class="rate">20%</span></div><div class="review">★ 4.5 · 리뷰 144</div></article>
-            <article class="product-card"><span class="rank-no">6</span><button class="wish" type="button" onclick="addWish()">♡</button><div class="img-ph">상품 이미지</div><div class="brand">LUXE SKIN</div><div class="product-name">앰플 듀오</div><div class="price-line"><span>$76</span><span class="rate">19%</span></div><div class="review">★ 4.7 · 리뷰 188</div></article>
-            <article class="product-card"><span class="rank-no">7</span><button class="wish" type="button" onclick="addWish()">♡</button><div class="img-ph">상품 이미지</div><div class="brand">TRAVEL SELECT</div><div class="product-name">멀티 어댑터</div><div class="price-line"><span>$29</span><span class="rate">10%</span></div><div class="review">★ 4.3 · 리뷰 67</div></article>
-            <article class="product-card"><span class="rank-no">8</span><button class="wish" type="button" onclick="addWish()">♡</button><div class="img-ph">상품 이미지</div><div class="brand">SIGNATURE</div><div class="product-name">립 컬러 세트</div><div class="price-line"><span>$49</span><span class="rate">25%</span></div><div class="review">★ 4.8 · 리뷰 402</div></article>
-            <article class="product-card"><span class="rank-no">9</span><button class="wish" type="button" onclick="addWish()">♡</button><div class="img-ph">상품 이미지</div><div class="brand">DAILY LUXE</div><div class="product-name">캐시미어 머플러</div><div class="price-line"><span>$115</span><span class="rate">17%</span></div><div class="review">★ 4.4 · 리뷰 83</div></article>
-            <article class="product-card"><span class="rank-no">10</span><button class="wish" type="button" onclick="addWish()">♡</button><div class="img-ph">상품 이미지</div><div class="brand">BEAUTY PRIME</div><div class="product-name">클렌징 밤</div><div class="price-line"><span>$33</span><span class="rate">13%</span></div><div class="review">★ 4.6 · 리뷰 156</div></article>
+            <article class="product-card"><span class="rank-badge">2</span><button class="wish" type="button" onclick="addWish()">♡</button><div class="img-ph">상품 이미지</div><div class="brand">SCENT LAB</div><div class="product-name">우디 퍼퓸 50ml</div><div class="price-line"><span>$88</span><span class="rate">22%</span></div><div class="review">★ 4.7 · 리뷰 211</div></article>
+            <article class="product-card"><span class="rank-badge">3</span><button class="wish" type="button" onclick="addWish()">♡</button><div class="img-ph">상품 이미지</div><div class="brand">FASHION NOTE</div><div class="product-name">미니 크로스백</div><div class="price-line"><span>$134</span><span class="rate">18%</span></div><div class="review">★ 4.6 · 리뷰 92</div></article>
+            <article class="product-card"><span class="rank-badge">4</span><button class="wish" type="button" onclick="addWish()">♡</button><div class="img-ph">상품 이미지</div><div class="brand">WINE CELLAR</div><div class="product-name">리저브 패키지</div><div class="price-line"><span>$165</span><span class="rate">12%</span></div><div class="review">★ 4.9 · 리뷰 74</div></article>
+            <article class="product-card"><span class="rank-badge">5</span><button class="wish" type="button" onclick="addWish()">♡</button><div class="img-ph">상품 이미지</div><div class="brand">LIVING CLUB</div><div class="product-name">홈 프래그런스</div><div class="price-line"><span>$54</span><span class="rate">20%</span></div><div class="review">★ 4.5 · 리뷰 144</div></article>
+            <article class="product-card"><span class="rank-badge">6</span><button class="wish" type="button" onclick="addWish()">♡</button><div class="img-ph">상품 이미지</div><div class="brand">LUXE SKIN</div><div class="product-name">앰플 듀오</div><div class="price-line"><span>$76</span><span class="rate">19%</span></div><div class="review">★ 4.7 · 리뷰 188</div></article>
+            <article class="product-card"><span class="rank-badge">7</span><button class="wish" type="button" onclick="addWish()">♡</button><div class="img-ph">상품 이미지</div><div class="brand">TRAVEL SELECT</div><div class="product-name">멀티 어댑터</div><div class="price-line"><span>$29</span><span class="rate">10%</span></div><div class="review">★ 4.3 · 리뷰 67</div></article>
+            <article class="product-card"><span class="rank-badge">8</span><button class="wish" type="button" onclick="addWish()">♡</button><div class="img-ph">상품 이미지</div><div class="brand">SIGNATURE</div><div class="product-name">립 컬러 세트</div><div class="price-line"><span>$49</span><span class="rate">25%</span></div><div class="review">★ 4.8 · 리뷰 402</div></article>
+            <article class="product-card"><span class="rank-badge">9</span><button class="wish" type="button" onclick="addWish()">♡</button><div class="img-ph">상품 이미지</div><div class="brand">DAILY LUXE</div><div class="product-name">캐시미어 머플러</div><div class="price-line"><span>$115</span><span class="rate">17%</span></div><div class="review">★ 4.4 · 리뷰 83</div></article>
+            <article class="product-card"><span class="rank-badge">10</span><button class="wish" type="button" onclick="addWish()">♡</button><div class="img-ph">상품 이미지</div><div class="brand">BEAUTY PRIME</div><div class="product-name">클렌징 밤</div><div class="price-line"><span>$33</span><span class="rate">13%</span></div><div class="review">★ 4.6 · 리뷰 156</div></article>
           </div>
         </section>
 
